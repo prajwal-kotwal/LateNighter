@@ -13,8 +13,8 @@ exports.getAll = async (req, res) => {
 
 exports.create = async (req, res) => {
   try {
-    const result = await Price.createPrice(req.body);
-    res.status(201).json({ price_history_id: result.price_history_id });
+    const { insertId } = await Price.createPrice(req.body);
+    res.status(201).json({ price_history_id: insertId });
   } catch (err) {
     console.error('DB error', err.message);
     res.status(500).json({ error: 'Failed to create price entry' });

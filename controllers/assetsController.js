@@ -13,8 +13,8 @@ exports.getAll = async (req, res) => {
 
 exports.create = async (req, res) => {
   try {
-    const result = await Asset.createAsset(req.body);
-    res.status(201).json({ asset_id: result.asset_id });
+    const { insertId } = await Asset.createAsset(req.body);
+    res.status(201).json({ asset_id: insertId });
   } catch (err) {
     console.error('DB error', err.message);
     res.status(500).json({ error: 'Failed to create asset' });

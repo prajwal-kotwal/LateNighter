@@ -13,8 +13,8 @@ exports.getAll = async (req, res) => {
 
 exports.create = async (req, res) => {
   try {
-    const result = await Tx.createTransaction(req.body);
-    res.status(201).json({ transaction_id: result.transaction_id });
+    const { insertId } = await Tx.createTransaction(req.body);
+    res.status(201).json({ transaction_id: insertId });
   } catch (err) {
     console.error('DB error', err.message);
     res.status(500).json({ error: 'Failed to create transaction' });

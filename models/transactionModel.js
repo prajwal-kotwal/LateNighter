@@ -1,11 +1,12 @@
 // models/transactionModel.js
 const db = require('../config/db');
-const { v4: uuidv4 } = require('uuid');
 
 function getAllTransactions() {
   return new Promise((resolve, reject) => {
     db.query('SELECT * FROM `Transaction`', (err, results) => {
-      if (err) return reject(err);
+      if (err) {
+        return reject(err);
+      }
       resolve(results);
     });
   });
@@ -13,15 +14,18 @@ function getAllTransactions() {
 
 function createTransaction({ portfolio_id, asset_id, transaction_date, transaction_type, quantity, price }) {
   return new Promise((resolve, reject) => {
-    const id = uuidv4();
+    const sql = `
+      INSERT INTO \`Transaction\`
+        (portfolio_id, asset_id, transaction_date, transaction_type, quantity, price)
+      VALUES (?,?,?,?,?,?)`;
     db.query(
-      `INSERT INTO \`Transaction\`
-       (transaction_id, portfolio_id, asset_id, transaction_date, transaction_type, quantity, price)
-       VALUES (?,?,?,?,?,?,?)`,
-      [id, portfolio_id, asset_id, transaction_date, transaction_type, quantity, price],
+      sql,
+      [portfolio_id, asset_id, transaction_date, transaction_type, quantity, price],
       (err, result) => {
-        if (err) return reject(err);
-        resolve({ insertId: result.insertId, transaction_id: id });
+        if (err) {
+          return reject(err);
+        }
+        resolve({ insertId: result.insertId });
       }
     );
   });
@@ -31,11 +35,13 @@ function updateTransaction(id, { transaction_date, transaction_type, quantity, p
   return new Promise((resolve, reject) => {
     db.query(
       `UPDATE \`Transaction\`
-       SET transaction_date = ?, transaction_type = ?, quantity = ?, price = ?
+         SET transaction_date = ?, transaction_type = ?, quantity = ?, price = ?
        WHERE transaction_id = ?`,
       [transaction_date, transaction_type, quantity, price, id],
       (err, result) => {
-        if (err) return reject(err);
+        if (err) {
+          return reject(err);
+        }
         resolve(result);
       }
     );
@@ -48,7 +54,9 @@ function deleteTransaction(id) {
       'DELETE FROM `Transaction` WHERE transaction_id = ?',
       [id],
       (err, result) => {
-        if (err) return reject(err);
+        if (err) {
+          return reject(err);
+        }
         resolve(result);
       }
     );
