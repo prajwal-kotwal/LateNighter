@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Investment Portfolio Demo</h1>
+
+  <!-- Buy Asset in one step -->
+  <section id="buy">
+    <h2>Buy / Add Holding</h2>
+    <form id="buyForm">
+      <!-- Existing assets dropdown -->
+      <select id="assetSelect" name="asset_id">
+        <option value="">– select symbol (or leave blank to add new) –</option>
+      </select>
+      <!-- If new: symbol, name, type -->
+      <input id="newSymbol"     name="symbol"     placeholder="Symbol (new)"    >
+      <input id="newName"       name="name"       placeholder="Name (new)"      >
+      <input id="newType"       name="asset_type" placeholder="Type (new)"      >
+
+      <!-- Purchase details -->
+      <input name="quantity"    type="number" step="0.0001" placeholder="Quantity" required>
+      <input name="price"       type="number" step="0.01"   placeholder="Price ($)" required>
+      <input name="transaction_date"
+             type="date"
+             id="buyDate"
+             readonly
+             required>
+      <button type="submit">Buy / Add</button>
+    </form>
+  </section>
+
+  <!-- Portfolio Chart (unchanged) -->
+  <section id="portfolio">
+    <h2>Portfolio Overview</h2>
+    <button id="loadPortfolio">Load Portfolio</button>
+    <canvas id="portfolioChart" width="400" height="200"></canvas>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
